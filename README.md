@@ -519,7 +519,7 @@ CDN, no npm, no Composer, no request to the outside at run time.
 
 | Library | Version | Folder | License |
 |---|---|---|---|
-| ALTCHA (widget) | 3.7.0 | `public/assets/vendor/altcha/` | MIT |
+| ALTCHA (widget) | 3.8.0 | `public/assets/vendor/altcha/` | MIT |
 | altcha-lib-php | 2.4.0 | `app/vendor/altcha-lib-php/` | MIT |
 | Ubuntu Sans | 1.006 | `public/assets/fonts/` | Ubuntu-font-1.0 |
 | Ubuntu Sans Mono | 1.006 | `public/assets/fonts/` | Ubuntu-font-1.0 |

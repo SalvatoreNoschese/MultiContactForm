@@ -23,7 +23,7 @@ final class Vendor
         [
             // public/assets/vendor/altcha/
             'name'    => 'ALTCHA (widget)',
-            'version' => '3.7.0',
+            'version' => '3.8.0',
             'url'     => 'https://github.com/altcha-org/altcha',
             'license' => 'MIT',
             'role'    => 'altcha',
