@@ -5,6 +5,14 @@ All notable changes to MultiContactForm are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- The form did not open from a sandboxed page, such as WordPress Playground
+  (`NS_ERROR_DOM_COOP_FAILED`): it no longer sends
+  `Cross-Origin-Opener-Policy: same-origin`.
+
 ## [1.0.4] - 2026-12-16
 
 ### Changed

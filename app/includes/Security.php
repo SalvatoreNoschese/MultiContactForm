@@ -40,7 +40,9 @@ final class Security
         header('X-Content-Type-Options: nosniff');
         header('Referrer-Policy: no-referrer');
         header('X-Frame-Options: DENY');
-        header('Cross-Origin-Opener-Policy: same-origin');
+        // No Cross-Origin-Opener-Policy: same-origin. The form is linked from
+        // other sites, and a browser refuses to load a page that sends it in
+        // a tab opened from a sandboxed iframe (e.g. WordPress Playground).
         header('Cross-Origin-Resource-Policy: same-origin');
         header('Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), '
             . 'magnetometer=(), microphone=(), payment=(), usb=(), interest-cohort=(), browsing-topics=()');
