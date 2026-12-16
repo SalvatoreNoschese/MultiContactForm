@@ -5,6 +5,13 @@ All notable changes to MultiContactForm are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.4] - 2026-12-16
+
+### Changed
+
+- ALTCHA widget updated from 3.8.0 to 3.9.0.
+- ALTCHA-LIB-PHP updated from 2.4.0 to 2.5.0.
+
 ## [1.0.3] - 2026-12-05
 
 ### Changed
@@ -109,7 +116,8 @@ First public release.
   pinned in CI, with an offer to raise the pin), and that GitHub's *Source
   code* archive of a tag holds the site only.
 
-[1.0.3]: https://github.com/SalvatoreNoschese/MultiContactForm/releases/tag/v1.0.3
+[1.0.4]: https://github.com/SalvatoreNoschese/MultiContactForm/releases/tag/v1.0.4
+[1.0.3]: https://github.com/SalvatoreNoschese/MultiContactForm/releases/tag/1.0.3
 [1.0.2]: https://github.com/SalvatoreNoschese/MultiContactForm/releases/tag/v1.0.2
 [1.0.1]: https://github.com/SalvatoreNoschese/MultiContactForm/releases/tag/v1.0.1
 [1.0.0]: https://github.com/SalvatoreNoschese/MultiContactForm/releases/tag/v1.0.0
