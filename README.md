@@ -445,7 +445,7 @@ MultiContactForm/
 │   ├── fetch-vendor.sh  downloads new ALTCHA releases (installs nothing)
 │   ├── make-release.sh  the release zip, to test an install before tagging
 │   └── tools/           smoke.js, phpstan.neon, stylelint.json
-├── .github/             CI (lint, PHPStan, Stylelint, weekly ALTCHA check), issue templates,
+├── .github/             CI (lint, PHPStan, Stylelint), issue templates,
 │                        dependabot.yml (weekly pull request updating the pinned actions)
 ├── docs/screenshot.png
 └── README.md  CHANGELOG.md  CONTRIBUTING.md  SECURITY.md
@@ -494,11 +494,11 @@ otherwise. Versions are **latest here, pinned in CI**: once a day, on a
 terminal only, the script asks GitHub and npm for the latest releases
 (remembered in `bin/tools/.latest-versions`; `MCF_LINT_OFFLINE=1` skips the
 lookup) and offers to update; CI uses the release pinned in
-`.github/workflows/checks.yml`, so a new check of theirs never turns CI red
+`.github/workflows/lint.yml`, so a new check of theirs never turns CI red
 by itself. When the latest one passes and is newer than the pin, the script
 offers to raise the pin, one line for you to commit.
 
-The GitHub Actions in `checks.yml` (checkout, setup-php) are pinned too, to a
+The GitHub Actions in `lint.yml` (checkout, setup-php) are pinned too, to a
 commit with the release named beside it. Those are not the script's job:
 `.github/dependabot.yml` has GitHub look for new releases once a week and
 open one pull request that moves every pin and its comment. Merge it once CI
@@ -678,8 +678,7 @@ in line.
 
 #### Staying up to date
 
-`.github/workflows/checks.yml` runs `bin/fetch-vendor.sh --check` every
-Monday: a red run, and GitHub's email, means a release is out. Without GitHub:
+Run `bin/fetch-vendor.sh --check` before a release, or use
 *Watch → Custom → Releases* on
 [altcha-org/altcha](https://github.com/altcha-org/altcha) and
 [altcha-org/altcha-lib-php](https://github.com/altcha-org/altcha-lib-php).

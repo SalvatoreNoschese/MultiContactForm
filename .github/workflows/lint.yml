@@ -1,12 +1,9 @@
-name: Checks
+name: Lint
 
 on:
   push:
     branches: [main]
   pull_request:
-  schedule:
-    - cron: '17 6 * * 1'   # Mondays: is there a new ALTCHA library or widget?
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -17,7 +14,6 @@ permissions:
 jobs:
   lint:
     name: bin/lint.sh (PHP ${{ matrix.php }})
-    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -43,7 +39,6 @@ jobs:
 
   phpstan:
     name: PHPStan
-    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -66,7 +61,6 @@ jobs:
 
   stylelint:
     name: Stylelint
-    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -84,19 +78,3 @@ jobs:
           bin/tools/stylelint/node_modules/.bin/stylelint
           --config bin/tools/stylelint.json --quiet-deprecation-warnings
           "public/assets/css/*.css"
-
-  vendor:
-    # Red (and an email from GitHub) when a newer altcha-lib-php or ALTCHA
-    # widget is out: see README.md, "Third-party code" → "How to update".
-    # Weekly or by hand only: on a push or a pull request it would turn the
-    # run red for something the change did not cause.
-    name: ALTCHA releases
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: bin/fetch-vendor.sh --check
-        run: sh bin/fetch-vendor.sh --check

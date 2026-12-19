@@ -38,7 +38,7 @@
 #
 # --check resolves the latest versions only and compares them with
 # app/includes/Vendor.php: exit 0 when equal, 2 when something newer is out, 1 on
-# error. .github/workflows/checks.yml runs it weekly.
+# error.
 
 set -u
 

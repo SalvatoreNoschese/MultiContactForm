@@ -63,7 +63,7 @@ fi
 
 # Runtime data and local settings are not part of the code, nor is
 # Stylelint's node_modules.
-php_files() { find . \( -path './_app-data*' -o -path ./bin/tools/stylelint \) -prune -o -name '*.php' -print | sort; }
+php_files() { find . \( -path './_app-data*' -o -path ./bin/dist -o -path ./bin/tools/stylelint \) -prune -o -name '*.php' -print | sort; }
 
 # ── Shared by the check and the action ───────────────────────────────────────
 # The local config.php compared with the sample (4). The helper in bin/tools/
@@ -830,10 +830,10 @@ say ""
 #   - here, on your computer, the LATEST release, so a new check shows up at
 #     the first run after it is published, before anyone else sees it;
 #   - in CI, a PINNED release already known to pass (tools: phpstan:X and
-#     stylelint@X in .github/workflows/checks.yml), so the public badge changes
+#     stylelint@X in .github/workflows/lint.yml), so the public badge changes
 #     colour only when the code does.
 # When the latest one passes here and is newer than the pin, the run offers
-# to raise the pin (one line of checks.yml, for you to commit). The latest
+# to raise the pin (one line of lint.yml, for you to commit). The latest
 # versions are looked up at most once a day, on a terminal only (see
 # LATEST_CACHE below); under CI, a pipe, offline or with
 # MCF_LINT_OFFLINE=1, whatever is installed is used.
@@ -842,7 +842,7 @@ say ""
 # unasked: the rest of the script must work offline and in CI.
 say "${B}[14/14] static analysis${R}"
 
-LINT_YML=".github/workflows/checks.yml"
+LINT_YML=".github/workflows/lint.yml"
 interactive() { [ -t 0 ] && [ -t 1 ]; }
 # True when version $1 is older than $2.
 ver_lt() { php -r 'exit(version_compare($argv[1], $argv[2], "<") ? 0 : 1);' "$1" "$2"; }
@@ -854,7 +854,7 @@ fetch() {
 		wget -qO- -T 8 -t 1 "$1" 2>/dev/null
 	fi
 }
-# The version checks.yml pins for $1 (phpstan or stylelint), or "".
+# The version lint.yml pins for $1 (phpstan or stylelint), or "".
 ci_pin() {
 	case "$1" in
 		phpstan) sed -n 's/^[[:space:]]*tools:[[:space:]]*phpstan:\([0-9][0-9.]*\).*/\1/p' "$LINT_YML" | head -n 1 ;;
