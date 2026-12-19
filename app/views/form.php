@@ -49,7 +49,7 @@ defined('MCF_APP') || exit;
 <body data-live-lang="true">
 <?php require MCF_APP_DIR . '/views/topbar.php'; ?>
 
-<main id="main" class="wrap">
+<main id="main" class="wrap wide">
     <section id="form-view" aria-labelledby="heading">
         <h1 id="heading" data-i18n="heading"><?= $t('heading') ?></h1>
         <p class="intro" data-i18n="intro"><?= $t('intro') ?></p>

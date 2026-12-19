@@ -89,7 +89,7 @@ $cookies = [
 </head>
 <body>
 <?php require MCF_APP_DIR . '/views/topbar.php'; ?>
-<main id="main" class="wrap prose">
+<main id="main" class="wrap wide prose">
     <p><a href="<?= e(Prefs::pageUrl($lang, '')) ?>"><?= $t('privacy_back') ?></a></p>
     <h1><?= $P('heading') ?></h1>
     <p><?= $P('intro') ?></p>

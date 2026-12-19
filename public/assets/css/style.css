@@ -86,6 +86,7 @@ body {
     margin: 0 auto;
     padding: 0 1rem;
 }
+.wrap.wide { max-width: 62rem; }
 
 a { color: var(--accent); text-underline-offset: 2px; }
 a:hover { color: var(--accent-hover); }
@@ -102,6 +103,7 @@ a:hover { color: var(--accent-hover); }
     background: var(--surface);
     border-bottom: 1px solid var(--border);
 }
+.topbar .wrap { max-width: 62rem; }
 .topbar-inner {
     display: flex;
     align-items: center;
@@ -447,7 +449,7 @@ altcha-widget {
     font-size: .875rem;
 }
 .footer p { margin: .9rem 0; }
-.footer-inner { padding-top: .4rem; padding-bottom: .4rem; }
+.footer-inner { max-width: 62rem; padding-top: .4rem; padding-bottom: .4rem; }
 .footer-inner > p { margin: .5rem 0; }
 
 @media (max-width: 480px) {
